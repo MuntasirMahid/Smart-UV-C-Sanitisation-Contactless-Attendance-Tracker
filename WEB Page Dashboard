@@ -1,0 +1,35 @@
+<?php include "db.php"; ?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sanitization Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <meta http-equiv="refresh" content="5">
+</head>
+<body>
+
+<div class="container">
+    <h1>🧪 UV-C Sanitization Log</h1>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Student UID</th>
+            <th>Time</th>
+        </tr>
+
+        <?php
+        $result = $conn->query("SELECT * FROM logs ORDER BY id DESC");
+        while ($row = $result->fetch_assoc()) {
+            echo "<tr>
+                    <td>{$row['id']}</td>
+                    <td>{$row['uid']}</td>
+                    <td>{$row['time']}</td>
+                  </tr>";
+        }
+        ?>
+    </table>
+</div>
+
+</body>
+</html>
